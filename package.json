@@ -1,0 +1,21 @@
+{
+  "name": "douyin-hot-monitor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local Douyin trend monitor for finding timely, human-written comment opportunities.",
+  "keywords": [
+    "douyin",
+    "trend-monitor",
+    "hot-list",
+    "content-ops",
+    "comment-research"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

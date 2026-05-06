@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>抖音热点评论监控台</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Douyin Hot Monitor</p>
+          <h1>抖音热点评论监控台</h1>
+        </div>
+        <div class="actions">
+          <button id="refreshBtn" class="primary">刷新热榜</button>
+          <label class="toggle">
+            <input id="autoRefresh" type="checkbox" checked />
+            <span>2分钟自动刷新</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="metrics">
+        <div>
+          <strong id="hotCount">0</strong>
+          <span>候选热点</span>
+        </div>
+        <div>
+          <strong id="bestScore">0</strong>
+          <span>最高机会分</span>
+        </div>
+        <div>
+          <strong id="trackedCount">0</strong>
+          <span>跟踪评论</span>
+        </div>
+        <div>
+          <strong id="totalLikes">0</strong>
+          <span>累计点赞</span>
+        </div>
+      </section>
+
+      <section class="controls">
+        <label>
+          搜索/关键词
+          <input id="queryInput" placeholder="骗局、信息差、一命二运、豆包..." />
+        </label>
+        <label>
+          最低机会分
+          <input id="minScore" type="range" min="0" max="120" value="35" />
+          <span id="minScoreText">35</span>
+        </label>
+        <label>
+          类型
+          <select id="categoryFilter">
+            <option value="">全部</option>
+            <option>骗局/反诈</option>
+            <option>商业/付费</option>
+            <option>流量/传播</option>
+            <option>认知/命运</option>
+            <option>职场/社会</option>
+            <option>AI/隐私</option>
+            <option>社会争议</option>
+          </select>
+        </label>
+        <label class="toggle compact">
+          <input id="hideRisk" type="checkbox" checked />
+          <span>隐藏灾难事故类</span>
+        </label>
+      </section>
+
+      <section class="manualImport">
+        <textarea id="manualInput" rows="3" placeholder="可粘贴抖音热点宝/热榜里的话题，一行一个。例如：AA制婚姻忽视了生育付出"></textarea>
+        <button id="manualImportBtn" class="ghost">导入手动热点</button>
+      </section>
+
+      <section class="layout">
+        <div class="panel">
+          <div class="panelHead">
+            <h2>上涨机会</h2>
+            <span id="updatedAt">等待刷新</span>
+          </div>
+          <div id="sourceHealth" class="sourceHealth"></div>
+          <div id="hotList" class="hotList"></div>
+        </div>
+
+        <aside class="panel side">
+          <div class="panelHead">
+            <h2>1000赞进度</h2>
+            <button id="exportBtn" class="ghost">导出JSON</button>
+          </div>
+          <div id="trackedList" class="trackedList"></div>
+        </aside>
+      </section>
+    </main>
+
+    <template id="hotCardTemplate">
+      <article class="hotCard">
+        <div class="score"></div>
+        <div class="hotBody">
+          <div class="hotMeta"></div>
+          <h3></h3>
+          <div class="tags"></div>
+          <div class="commentBox"></div>
+          <div class="cardActions">
+            <a class="openSearch" target="_blank" rel="noreferrer">抖音搜索</a>
+            <button class="copyBtn">复制评论</button>
+            <button class="trackBtn">加入跟踪</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
